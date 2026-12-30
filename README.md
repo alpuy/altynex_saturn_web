@@ -4,7 +4,7 @@ A page that makes the CD image of the Sega Saturn port of *Alltynex* (FM Towns, 
 
 Everything is done by JavaScript in your browser. Nothing is uploaded, and neither the game nor Sega's boot code is here.
 
-**Found a bug?** [Report it](https://github.com/alpuy/altynex_saturn_web/issues/new/choose). The port has only been tested in the Mednafen emulator, without the original BIOS, so reports from real consoles are especially welcome.
+**Found a bug?** [Report it](https://github.com/alpuy/altynex_saturn_web/issues/new/choose). Reports from real consoles are especially welcome.
 
 ## Files
 
