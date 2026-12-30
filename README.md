@@ -6,6 +6,8 @@ Everything is done by JavaScript in your browser. Nothing is uploaded, and neith
 
 **Found a bug?** [Report it](https://github.com/alpuy/altynex_saturn_web/issues/new/choose). Reports from real consoles are especially welcome.
 
+Only one version of the game works: the one whose `ALLTYNEX.EXP` is 267,304 bytes. The page checks it before making the CD.
+
 ## Files
 
 | File | What it does |
