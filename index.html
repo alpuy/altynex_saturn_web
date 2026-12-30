@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alltynex for Sega Saturn: make your CD</title>
+<meta name="description" content="Beta port of the FM Towns shooter Alltynex to the Sega Saturn. Make the CD image in your browser from your own copy of the game.">
+<meta property="og:title" content="Alltynex for Sega Saturn (beta)">
+<meta property="og:description" content="Make the CD image in your browser from your own copy of the FM Towns game.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='5' fill='%23f0a63c'/><ellipse cx='8' cy='8' rx='8' ry='2.4' fill='none' stroke='%239fc4ff' transform='rotate(-20 8 8)'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header>
+  <img class="hero" src="img/title.png" width="640" height="480" alt="Title screen of Alltynex on the Saturn">
+  <div>
+    <p class="beta">Beta</p>
+    <h1>Alltynex for Sega Saturn</h1>
+    <p>The 1996 FM Towns shooter by Satoshi Yoshida, running as a native Saturn program. This page makes the CD image from your own copy of the game.</p>
+    <p class="private">Everything happens in your browser. Your files are not uploaded.</p>
+  </div>
+</header>
+
+<main>
+  <form id="form">
+    <fieldset>
+      <legend>Your copy of the FM Towns game</legend>
+      <p id="game-help">A ZIP or a disk image (<code>.h0</code>, <code>.hdm</code>, <code>.iso</code>, <code>.bin</code>), or all the loose files of the game.</p>
+      <label class="drop" id="drop"><input type="file" id="game" multiple aria-describedby="game-help"><span id="game-name">Choose the game, or drop it here</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Any Saturn disc image you own</legend>
+      <p id="disc-help">A Saturn only starts discs that carry Sega's boot code, which this page can't include. It is the same on every disc: choose the first <code>.bin</code>, <code>.iso</code> or <code>.img</code> file of any game. Only its first 32&nbsp;KB are read.</p>
+      <label class="drop" id="disc-drop"><input type="file" id="disc" aria-describedby="disc-help"><span id="disc-name">Choose a disc image, or drop it here</span></label>
+      <label class="check"><input type="checkbox" id="no-disc"> Continue without it. The CD will not start with a real BIOS.</label>
+    </fieldset>
+    <button id="make" disabled>Make the CD</button>
+    <div id="progress" hidden><progress max="1" value="0" aria-labelledby="status"></progress></div>
+    <p id="status" role="status"></p>
+    <div id="result" hidden>
+      <a id="iso" class="button" download="Alltynex.iso">Download Alltynex.iso</a>
+      <a id="cue" class="button" download="Alltynex.cue">Download Alltynex.cue</a>
+      <p>Keep both in the same folder and open the <code>.cue</code>. They contain the data of the game, so please don't share them.</p>
+    </div>
+  </form>
+
+  <section class="shots" aria-label="Screenshots">
+    <img src="img/shot1.png" width="640" height="480" loading="lazy" alt="Two players in stage 1">
+    <img src="img/shot2.png" width="640" height="480" loading="lazy" alt="A boss over the city of stage 4">
+    <img src="img/shot3.png" width="640" height="480" loading="lazy" alt="A boss in the tunnel of stage 4">
+  </section>
+
+  <section>
+    <h2>This is a beta</h2>
+    <p>It has only been tested in the Mednafen emulator, with a replacement for the BIOS. Nobody has confirmed yet that it runs on a real Saturn or with the original BIOS. If you try it, please tell us how it goes, good or bad.</p>
+    <p><a class="button" href="https://github.com/alpuy/altynex_saturn_web/issues/new/choose">Report a bug</a></p>
+    <p>If you see a blue screen with a number, include the number: it says what went wrong.</p>
+  </section>
+
+  <section>
+    <h2>Controls</h2>
+    <table>
+      <tr><th scope="row">D-pad</th><td>Move</td></tr>
+      <tr><th scope="row">A or C</th><td>Button A</td></tr>
+      <tr><th scope="row">B</th><td>Button B</td></tr>
+      <tr><th scope="row">Start</th><td>Start and pause</td></tr>
+      <tr><th scope="row">L or R</th><td>Select</td></tr>
+      <tr><th scope="row">A+B+C+Start</th><td>Reset</td></tr>
+    </table>
+    <p>Two players can play at once, with the second pad in port 2. Options and rankings are saved in the memory of the console.</p>
+  </section>
+</main>
+<footer>
+  <p>A fan project, not affiliated with the author of the game or with Sega. The game is not included. <a href="https://github.com/alpuy/altynex_saturn_web">Source of this page</a></p>
+</footer>
+</body>
+</html>
