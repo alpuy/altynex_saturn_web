@@ -24,6 +24,26 @@ export function bootCode(d) {
     throw new Error('That is not the image of a Saturn disc (use its first .bin, .iso or .img file).');
   return d.slice(0, BOOT);
 }
+// The same code without a disc. This site does not have it: it comes from GitHub, out of libyaul,
+// an open development kit for the Saturn. Always the same version, and checked.
+const KIT = 'https://raw.githubusercontent.com/yaul-org/libyaul/e509124d99ac36bda2ea4149b817cecd19068277/libyaul/ip/blobs/';
+const KIT_FILES = ['sys_sec', 'sys_arej', 'sys_aret', 'sys_areu', 'sys_aree', 'sys_init'];
+const KIT_SUM = 'c679f2981247da6638f5b0b162b9c3acfa6091494c05563618b9457569947fdf';
+export async function fetchBootCode() {
+  const code = join(await Promise.all(KIT_FILES.map(async name => {
+    const r = await fetch(KIT + name + '.bin');
+    if (!r.ok) throw new Error(`${name}.bin: ${r.status}`);
+    return new Uint8Array(await r.arrayBuffer());
+  })));
+  const sum = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', code)), b => b.toString(16).padStart(2, '0')).join('');
+  if (sum !== KIT_SUM) throw new Error('not the expected boot code');
+  const boot = new Uint8Array(BOOT);
+  boot.set(be(0x1800, 4), 0xe0);
+  boot.set(code, 0x100);
+  // what it runs next: jump to the address of the program, kept at f0 (the start is at 06002000)
+  boot.set([0xd1, 0x01, 0x61, 0x12, 0x41, 0x2b, 0x00, 0x09, ...be(0x060020f0, 4)], 0x100 + code.length);
+  return boot;
+}
 function makeStart(boot) {
   const head = join([text('SEGA SEGASATURN', 16), text('HOMEBREW', 16), text('ALLTYNEX', 10), text('V1.000', 6),
     text('20260101', 8), text('CD-1/1', 8), text('JTUE', 16), text('J', 16), text('ALLTYNEX', 112), new Uint8Array(16),

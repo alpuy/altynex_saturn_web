@@ -1,12 +1,12 @@
 import { buildDisc } from './build.js';
-import { bootCode, makeCue } from './iso.js';
+import { bootCode, fetchBootCode, makeCue } from './iso.js';
 import { inflate } from './media.js';
 
 const $ = id => document.getElementById(id);
 let game = [], boot = null, busy = false, urls = [];
 
 function say(message, error = false) { $('status').textContent = message; $('status').classList.toggle('error', error); }
-function update() { $('make').disabled = busy || !game.length || !(boot || $('no-disc').checked); }
+function update() { $('make').disabled = busy || !game.length; }
 const bytesOf = async file => new Uint8Array(await file.arrayBuffer());
 function forget() { $('result').hidden = true; urls.forEach(URL.revokeObjectURL); urls = []; }
 
@@ -38,12 +38,19 @@ function area(drop, input, choose) {
 }
 area($('drop'), $('game'), chooseGame);
 area($('disc-drop'), $('disc'), chooseDisc);
-$('no-disc').addEventListener('change', () => { forget(); update(); });
 
 async function get(name) {
   const r = await fetch('data/' + name);
   if (!r.ok) throw new Error(`Could not load ${name} from this page. Reload it and try again.`);
   return new Uint8Array(await r.arrayBuffer());
+}
+async function getBoot() {
+  if (boot) return boot;
+  try { return await fetchBootCode(); } catch (e) {
+    console.error(e);
+    $('own-disc').hidden = false;
+    throw new Error("The Saturn's boot code could not be downloaded from GitHub. Try again later, or choose the image of any Saturn disc above.");
+  }
 }
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
@@ -56,9 +63,10 @@ $('form').addEventListener('submit', async e => {
     await new Promise(r => setTimeout(r));          // let the page be drawn
   };
   try {
-    const [program, font, tables] = await Promise.all([get('program.bin'), get('font24.bin').then(inflate), get('tables.json')]);
+    await step('Loading', 0);
+    const [program, font, tables, start] = await Promise.all([get('program.bin'), get('font24.bin').then(inflate), get('tables.json'), getBoot()]);
     const list = await Promise.all(game.map(async f => [f.name, await bytesOf(f)]));
-    const iso = await buildDisc(list, { program, font, ...JSON.parse(new TextDecoder().decode(tables)) }, $('no-disc').checked && !boot ? null : boot, step);
+    const iso = await buildDisc(list, { program, font, ...JSON.parse(new TextDecoder().decode(tables)) }, start, step);
     for (const [id, data] of [['iso', iso], ['cue', makeCue('Alltynex.iso')]]) {
       urls.push($(id).href = URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' })));
     }

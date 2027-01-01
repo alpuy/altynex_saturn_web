@@ -2,7 +2,7 @@
 
 A page that makes the CD image of the Sega Saturn port of *Alltynex* (FM Towns, 1996) from your own copy of the game: **https://alpuy.github.io/altynex_saturn_web/**
 
-Everything is done by JavaScript in your browser. Nothing is uploaded, and neither the game nor Sega's boot code is here.
+Everything is done by JavaScript in your browser. Nothing is uploaded, and neither the game nor Sega's boot code is here. While it makes the CD, the page loads that boot code, the same on every Saturn disc, from [libyaul](https://github.com/yaul-org/libyaul) on GitHub.
 
 **Found a bug?** [Report it](https://github.com/alpuy/altynex_saturn_web/issues/new/choose). Reports from real consoles are especially welcome.
 
@@ -21,4 +21,4 @@ Only one version of the game works: the one whose `ALLTYNEX.EXP` is 267,304 byte
 
 No build step: any web server on this folder will do, such as `python3 -m http.server`. The same from the command line, with Node 20 or later:
 
-    node tests/build.mjs GAME.zip Alltynex.iso SATURN_DISC.bin
+    node tests/build.mjs GAME.zip Alltynex.iso
