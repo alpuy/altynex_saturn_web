@@ -1,6 +1,6 @@
 // A Saturn CD (ISO 9660, everything in the root folder, the program first).
 // The same as saturn/tools/make_iso.py.
-import { ascii, join } from './media.js';
+import { join } from './media.js';
 const SECTOR = 2048, LOAD = 0x06004000, BOOT = 16 * SECTOR;
 const bytes = s => Uint8Array.from(s, c => c.charCodeAt(0));
 const text = (s, n) => bytes(s.padEnd(n).slice(0, n));
@@ -16,27 +16,8 @@ function record(name, sector, size, folder = false) {
   return Uint8Array.from([b.length + 2, 0, ...b]);
 }
 
-// The boot code that every Saturn disc has (the first 32 KB), out of an image of one.
-export function bootCode(d) {
-  if (ascii(d.subarray(16, 31)) === 'SEGA SEGASATURN')      // sectors of 2352
-    d = join(Array.from({ length: 16 }, (_, i) => d.subarray(16 + i * 2352, 16 + i * 2352 + SECTOR)));
-  if (ascii(d.subarray(0, 15)) !== 'SEGA SEGASATURN' || d.length < BOOT)
-    throw new Error('That is not the image of a Saturn disc (use its first .bin, .iso or .img file).');
-  return d.slice(0, BOOT);
-}
-// The same code without a disc. This site does not have it: it comes from GitHub, out of libyaul,
-// an open development kit for the Saturn. Always the same version, and checked.
-const KIT = 'https://raw.githubusercontent.com/yaul-org/libyaul/e509124d99ac36bda2ea4149b817cecd19068277/libyaul/ip/blobs/';
-const KIT_FILES = ['sys_sec', 'sys_arej', 'sys_aret', 'sys_areu', 'sys_aree', 'sys_init'];
-const KIT_SUM = 'c679f2981247da6638f5b0b162b9c3acfa6091494c05563618b9457569947fdf';
-export async function fetchBootCode() {
-  const code = join(await Promise.all(KIT_FILES.map(async name => {
-    const r = await fetch(KIT + name + '.bin');
-    if (!r.ok) throw new Error(`${name}.bin: ${r.status}`);
-    return new Uint8Array(await r.arrayBuffer());
-  })));
-  const sum = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', code)), b => b.toString(16).padStart(2, '0')).join('');
-  if (sum !== KIT_SUM) throw new Error('not the expected boot code');
+// The start of the disc. code: data/boot.bin, the boot code that every Saturn disc has.
+export function bootCode(code) {
   const boot = new Uint8Array(BOOT);
   boot.set(be(0x1800, 4), 0xe0);
   boot.set(code, 0x100);

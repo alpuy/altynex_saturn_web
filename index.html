@@ -30,11 +30,6 @@
       <p>You can use the game downloaded from <a href="https://www.myabandonware.com/game/alltynex-osz" target="_blank" rel="noopener">My Abandonware</a>: choose the ZIP as it is.</p>
       <label class="drop" id="drop"><input type="file" id="game" multiple aria-describedby="game-help"><span id="game-name">Choose the game, or drop it here</span></label>
     </fieldset>
-    <fieldset id="own-disc" hidden>
-      <legend>Any Saturn disc image</legend>
-      <p id="disc-help">Only needed while GitHub can't be reached: choose the first <code>.bin</code>, <code>.iso</code> or <code>.img</code> file of any Saturn game. Only the boot code in its first 32&nbsp;KB is read.</p>
-      <label class="drop" id="disc-drop"><input type="file" id="disc" aria-describedby="disc-help"><span id="disc-name">Choose a disc image, or drop it here</span></label>
-    </fieldset>
     <button id="make" disabled>Make the CD</button>
     <div id="progress" hidden><progress max="1" value="0" aria-labelledby="status"></progress></div>
     <p id="status" role="status"></p>
